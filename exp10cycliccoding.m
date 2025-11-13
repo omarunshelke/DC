@@ -1,0 +1,16 @@
+clear all;
+close all;
+clc;
+n=input('Enter the length of codevector=');
+k=input('Enter the length of msg bit=');
+g_coeff=input('Enter the generator coeff=');
+m=input('Enter the msg bit=');
+y=[1];
+a=zeros(1,n-k);
+z1=cat(2,y,a);
+x=conv(z1,m);
+x1=abs(rem(x,2));
+[r]=deconv(x1,g_coeff);
+r1=abs(rem(r,2));
+codeword=xor(x1,r1);
+display(codeword);
